@@ -13,7 +13,7 @@ class User(AbstractUser):
 class Speciality(models.Model):
     name = models.CharField(max_length=255)
     created_at= models.DateTimeField(auto_now_add=True)
-    updated_at= models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
     class Meta:
         verbose_name="Speciality"
         verbose_name_plural="Specialities"
@@ -25,7 +25,7 @@ class Doctor(User):
     license_number = models.CharField(max_length=6, unique=True, validators=[MinLengthValidator(6), MaxLengthValidator(6)])
     phone = models.CharField(max_length=8)
     created_at= models.DateTimeField(auto_now_add=True)
-    updated_at= models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
     # specialites = models.ManyToManyField("AccountApp.Speciality")
     specialites = models.ManyToManyField (Speciality,  related_name="doctors")
     class Meta:
@@ -39,14 +39,14 @@ number_validator = RegexValidator (
 
 def validate_birth_date(value):
     if value > timezone.localdate():
-        raise ValidationError('La date de naissnace est invalide')
+        raise ValidationError('La date de naissance est invalide')
 
 class Patient(User):
     national_id = models.CharField(max_length=8, unique=True, validators=[number_validator])
     phone = models.CharField(max_length=8, validators=[number_validator])
     birth_date = models.DateField(validators=[validate_birth_date])
     created_at= models.DateTimeField(auto_now_add=True)
-    updated_at= models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
     class Meta:
             verbose_name="Patient"
             verbose_name_plural="Patients"

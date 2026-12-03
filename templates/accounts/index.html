@@ -1,0 +1,7 @@
+<h1>Liste des spécialités</h1>
+<ul>
+    {% for spec in specialities %}
+        <li>{{ spec.name }} - <a href="{% url 'detailSpeciality' spec.pk %}">View Details</a></li>
+    {% endfor %}
+</ul>
+<a href="{% url 'AddSpecialityView' %}">Ajouter une spécialité</a>

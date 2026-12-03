@@ -1,0 +1,4 @@
+asgiref
+Django==5.2.20
+sqlparse
+tzdata
