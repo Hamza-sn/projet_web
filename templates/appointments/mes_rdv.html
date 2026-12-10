@@ -1,0 +1,27 @@
+<h1>Rendez-vous de {{ patient.first_name }} {{ patient.last_name }}</h1>
+<table border="1" cellpadding="4">
+    <tr><th>Date</th><th>Médecin</th><th>Durée</th><th>Statut</th><th>Actions</th></tr>
+    {% for rdv in rdvs %}
+        <tr>
+            <td>{{ rdv.appointment_date|date:"d/m/Y H:i" }}</td>
+            <td>Dr {{ rdv.doctor.last_name }}</td>
+            <td>{{ rdv.duration_minutes }} min</td>
+            <td>{{ rdv.get_status_display }}</td>
+            <td>
+                <a href="{% url 'detail_rdv' patient.id rdv.id %}">Détails</a>
+                {% if rdv.status == "PENDING" %}
+                    | <a href="{% url 'update_rdv' patient.id rdv.id %}">UpdateRdv</a>
+                {% endif %}
+                | <a href="{% url 'delete_rdv' patient.id rdv.id %}">Supprimer</a>
+                <form method="post" action="{% url 'annuler_rdv' patient.id rdv.id %}" style="display:inline">
+                    {% csrf_token %}
+                    <button type="submit"{% if rdv.status == "CANCELLED" %} disabled{% endif %}>Annuler</button>
+                </form>
+            </td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="5">Aucun rendez-vous.</td></tr>
+    {% endfor %}
+</table>
+<p><a href="{% url 'prendre_rdv' patient.id %}">Prendre un rendez-vous</a> |
+   <a href="{% url 'liste_patients' %}">Retour aux patients</a></p>

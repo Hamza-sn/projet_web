@@ -1,0 +1,13 @@
+<h1>Liste des rendez-vous</h1>
+<ul>
+    {% for rdv in rdvs %}
+        <li><a href="{% url 'detail_rdv_pk' rdv.pk %}">{{ rdv }}</a> - {{ rdv.get_status_display }}</li>
+    {% empty %}
+        <li>Aucun rendez-vous.</li>
+    {% endfor %}
+</ul>
+<p>Par statut :
+    <a href="{% url 'rdv_par_status' 'en-attente' %}">En attente</a> |
+    <a href="{% url 'rdv_par_status' 'confirme' %}">Confirmés</a> |
+    <a href="{% url 'rdv_par_status' 'annule' %}">Annulés</a>
+</p>

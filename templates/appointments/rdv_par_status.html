@@ -1,0 +1,9 @@
+<h1>Rendez-vous : {{ status_label }}</h1>
+<ul>
+    {% for rdv in rdvs %}
+        <li><a href="{% url 'detail_rdv_pk' rdv.pk %}">{{ rdv }}</a></li>
+    {% empty %}
+        <li>Aucun rendez-vous.</li>
+    {% endfor %}
+</ul>
+<a href="{% url 'liste_rdv' %}">Tous les rendez-vous</a>

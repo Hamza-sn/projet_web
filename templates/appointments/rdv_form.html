@@ -1,0 +1,8 @@
+<h1>{% if object %}Modifier le rendez-vous{% else %}Prendre un rendez-vous{% endif %}</h1>
+{% if patient %}<p>Patient : {{ patient.first_name }} {{ patient.last_name }}</p>{% endif %}
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Enregistrer</button>
+</form>
+<a href="{% if object %}{% url 'mes_rdv' object.patient_id %}{% else %}{% url 'mes_rdv' patient.id %}{% endif %}">Annuler</a>

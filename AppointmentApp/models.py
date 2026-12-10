@@ -1,4 +1,6 @@
+from django.core.validators import FileExtensionValidator
 from django.db import models
+from django.urls import reverse
 from AccountApp.models import Doctor
 from AccountApp.models import Patient
 from django.utils import timezone
@@ -6,7 +8,11 @@ from django.core.exceptions import ValidationError
 # Create your models here.
 class Appointment(models.Model):
     reason = models.TextField()
-    prescription = models.FileField(blank=True, upload_to='prescriptions/')
+    prescription = models.FileField(
+        blank=True,
+        upload_to='prescriptions/',
+        validators=[FileExtensionValidator(allowed_extensions=['pdf'])],
+    )
     class Status(models.TextChoices):
         PENDING = "PENDING",  "En attente"
         CONFIRMED = "CONFIRMED",  "Confirmé"
@@ -40,6 +46,9 @@ class Appointment(models.Model):
             )
         ]
         
+    def get_absolute_url(self):
+        return reverse('detail_rdv_pk', kwargs={'pk': self.pk})
+
     def __str__(self):
         date = timezone.localtime(self.appointment_date).strftime("%d/%m/%Y %H:%M")
         return f"{self.patient.get_full_name()} avec Dr {self.doctor.last_name} le {date}"

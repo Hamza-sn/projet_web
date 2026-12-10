@@ -1,0 +1,12 @@
+<h1>Liste des patients</h1>
+<ul>
+    {% for patient in patients %}
+        <li>
+            {{ patient.last_name }} {{ patient.first_name }} (CIN {{ patient.national_id }})
+            - <a href="{% url 'mes_rdv' patient.id %}">Mes rendez-vous</a>
+        </li>
+    {% empty %}
+        <li>Aucun patient enregistré.</li>
+    {% endfor %}
+</ul>
+<a href="{% url 'liste_medecins' %}">Liste des médecins</a>
